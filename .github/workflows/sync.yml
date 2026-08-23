@@ -1,0 +1,20 @@
+name: Podcast Archiv Sync
+
+on:
+  schedule:
+    - cron: '0 3 * * *' # Läuft jede Nacht um 03:00 Uhr UTC
+  workflow_dispatch:      # Ermöglicht manuellen Start per Klick
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install feedparser internetarchive
+      - run: python sync.py
+        env:
+          IA_ACCESS_KEY: ${{ secrets.IA_ACCESS_KEY }}
+          IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }}
